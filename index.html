@@ -1,0 +1,811 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Swadhin 🐱</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#ffd6e8,#dff6ff,#fff2b8);
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-content{
+    max-width:800px;
+    animation:heroIn 1.5s ease;
+}
+
+.hero h1{
+    font-size:clamp(2.5rem,10vw,6rem);
+    color:#ff4081;
+    text-shadow:5px 5px white;
+    animation:titleBounce 2s infinite;
+}
+
+.hero h2{
+    margin:20px 0;
+    font-size:clamp(1.2rem,4vw,2rem);
+}
+
+.hero p{
+    font-size:1.1rem;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.main-btn{
+    border:none;
+    background:#ff4081;
+    color:white;
+    padding:16px 28px;
+    border-radius:50px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.main-btn:hover{
+    transform:scale(1.1) rotate(-2deg);
+}
+
+@keyframes heroIn{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes titleBounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+
+/* =========================
+   CAT SECTION
+========================= */
+
+.section{
+    padding:90px 20px;
+    text-align:center;
+}
+
+.section-title{
+    font-size:clamp(2rem,7vw,3.5rem);
+    color:#ff4081;
+    margin-bottom:50px;
+}
+
+.meme-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.meme{
+    background:white;
+    padding:15px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    opacity:0;
+    transform:translateY(60px);
+    transition:.8s ease;
+}
+
+.meme.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.meme:hover{
+    transform:translateY(-10px) rotate(-2deg);
+}
+
+.meme img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.meme h3{
+    padding:18px 5px 8px;
+    line-height:1.5;
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+.popup{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:300px;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    z-index:9999;
+
+    transform:translateX(400px);
+    transition:.6s cubic-bezier(.68,-.55,.27,1.55);
+}
+
+.popup.show{
+    transform:translateX(0);
+}
+
+.popup-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.popup-top span{
+    font-weight:bold;
+}
+
+.close{
+    cursor:pointer;
+    font-size:20px;
+}
+
+.popup p{
+    line-height:1.5;
+}
+
+
+/* =========================
+   FAKE ALERT
+========================= */
+
+.alert{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+}
+
+.alert.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.alert-box{
+    background:white;
+    width:90%;
+    max-width:450px;
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    transform:scale(.6);
+    transition:.4s;
+}
+
+.alert.active .alert-box{
+    transform:scale(1);
+}
+
+.alert-box h2{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+.alert-box p{
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+
+/* =========================
+   FINAL SECTION
+========================= */
+
+.final{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 20px;
+    background:rgba(255,255,255,.4);
+}
+
+.final-content{
+    max-width:700px;
+}
+
+.final h2{
+    font-size:clamp(2.2rem,8vw,5rem);
+    color:#ff4081;
+    margin-bottom:25px;
+}
+
+.final p{
+    font-size:1.15rem;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:15px;
+    top:-20px;
+    z-index:20000;
+    pointer-events:none;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+
+/* =========================
+   FLOATING CATS
+========================= */
+
+.floating-cat{
+    position:fixed;
+    font-size:40px;
+    z-index:100;
+    pointer-events:none;
+    animation:catFloat linear forwards;
+}
+
+@keyframes catFloat{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    .popup{
+        width:calc(100% - 30px);
+        right:15px;
+        bottom:15px;
+    }
+
+    .meme img{
+        height:260px;
+    }
+
+    .section{
+        padding:70px 15px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>🎂 HAPPY BIRTHDAY SWADHIN 🎂</h1>
+
+<h2>🐱 THE CATS HAVE ARRIVED.</h2>
+
+<p>
+Congratulations Swadhin! 🎉
+You have officially completed another year
+of existence without being adopted by a cat.
+</p>
+
+<button class="main-btn" onclick="startChaos()">
+    🚨 PRESS FOR CHAOS 🚨
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     MEMES
+========================= -->
+
+<section class="section">
+
+<h2 class="section-title">
+🐱 THE BIRTHDAY CAT COMMITTEE 🐱
+</h2>
+
+<div class="meme-grid">
+
+
+<div class="meme">
+<img src="https://placecats.com/400/400">
+<h3>
+"Happy Birthday Swadhin!"<br>
+"Now hand over the cake."
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/401/400">
+<h3>
+Swadhin: "I'm getting older."<br>
+Cat: "Skill issue."
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/402/400">
+<h3>
+The cat checking if Swadhin
+has finally developed common sense.
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/403/400">
+<h3>
+POV: Someone says
+"You're getting old."
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/404/400">
+<h3>
+The birthday cake
+after Swadhin said
+"I'll just have one piece."
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/405/400">
+<h3>
+Swadhin entering another year
+with absolutely no idea
+what's going on.
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/406/400">
+<h3>
+Everyone:
+"Make a birthday wish!"<br>
+Swadhin:
+"Can I wish for more cake?"
+</h3>
+</div>
+
+
+<div class="meme">
+<img src="https://placecats.com/407/400">
+<h3>
+Cat committee verdict:
+Birthday approved. 🎂
+</h3>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final">
+
+<div class="final-content">
+
+<h2>
+🎉 HAPPY BIRTHDAY SWADHIN 🎉
+</h2>
+
+<p>
+May this year bring you happiness,
+success, unforgettable memories,
+good friends, unlimited cake
+and fewer questionable decisions.
+</p>
+
+<p>
+And remember:
+<strong>
+You don't choose the cat.
+The cat chooses you.
+</strong> 🐈
+</p>
+
+<button class="main-btn" onclick="finalSurprise()">
+🐱 ONE LAST SURPRISE
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-top">
+
+<span>🐱 CAT NOTIFICATION</span>
+
+<span class="close" onclick="closePopup()">×</span>
+
+</div>
+
+<p id="popupText">
+Important birthday announcement.
+</p>
+
+</div>
+
+
+
+<!-- ALERT -->
+
+<div class="alert" id="alert">
+
+<div class="alert-box">
+
+<h2>🚨 SYSTEM ALERT 🚨</h2>
+
+<p>
+Our highly trained cats have analysed the situation.
+</p>
+
+<p>
+They have concluded that
+<strong>Swadhin is officially one year older.</strong> 😭
+</p>
+
+<button class="main-btn" onclick="closeAlert()">
+OK I ACCEPT MY FATE
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   CONFETTI
+========================= */
+
+function confettiBlast(){
+
+    const colors=[
+        "#ff4081",
+        "#ffd43b",
+        "#4dabf7",
+        "#69db7c",
+        "#845ef7",
+        "#ff922b"
+    ];
+
+    for(let i=0;i<200;i++){
+
+        const c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+
+        c.style.background=
+            colors[Math.floor(Math.random()*colors.length)];
+
+        c.style.animationDuration=
+            (2+Math.random()*4)+"s";
+
+        c.style.animationDelay=
+            Math.random()*1.5+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },6000);
+    }
+}
+
+
+/* =========================
+   FLOATING CATS
+========================= */
+
+function flyingCats(){
+
+    for(let i=0;i<25;i++){
+
+        const cat=document.createElement("div");
+
+        cat.className="floating-cat";
+
+        cat.innerHTML=
+            ["🐱","😼","😹","😺","🙀"][Math.floor(Math.random()*5)];
+
+        cat.style.left=
+            Math.random()*100+"vw";
+
+        cat.style.animationDuration=
+            (3+Math.random()*5)+"s";
+
+        document.body.appendChild(cat);
+
+        setTimeout(()=>{
+            cat.remove();
+        },8000);
+    }
+}
+
+
+/* =========================
+   POPUPS
+========================= */
+
+const messages=[
+
+"🐱 Cat #1: Happy Birthday. Now feed me.",
+
+"🐱 Cat #2: We heard there is cake.",
+
+"😼 Cat #3: Another year older? Embarrassing.",
+
+"🐱 Cat #4: Your birthday has been approved.",
+
+"😹 Cat #5: Character development pending...",
+
+"🐱 Cat #6: Please stop scrolling and give us treats.",
+
+"🙀 Cat #7: WAIT. SWADHIN IS HOW OLD?!",
+
+"😼 Cat #8: We have reviewed your birthday application.",
+
+"🐱 Cat #9: Verdict: You deserve cake.",
+
+"😹 Cat #10: Don't worry. Age is just a number. A growing number.",
+
+"🐱 Cat #11: This website is 90% cats and 10% birthday.",
+
+"😼 Cat #12: We demand tuna."
+
+];
+
+let popupIndex=0;
+
+function showPopup(){
+
+    const popup=document.getElementById("popup");
+
+    const text=document.getElementById("popupText");
+
+    text.innerText=
+        messages[popupIndex % messages.length];
+
+    popupIndex++;
+
+    popup.classList.add("show");
+
+    setTimeout(()=>{
+        popup.classList.remove("show");
+    },4500);
+}
+
+function closePopup(){
+
+    document
+        .getElementById("popup")
+        .classList.remove("show");
+
+}
+
+
+/* =========================
+   START CHAOS
+========================= */
+
+function startChaos(){
+
+    confettiBlast();
+
+    flyingCats();
+
+    document
+        .getElementById("alert")
+        .classList.add("active");
+
+    setTimeout(showPopup,1500);
+
+    setTimeout(showPopup,6500);
+
+    setTimeout(showPopup,11500);
+
+}
+
+
+/* =========================
+   ALERT
+========================= */
+
+function closeAlert(){
+
+    document
+        .getElementById("alert")
+        .classList.remove("active");
+
+    document
+        .querySelector(".section")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+}
+
+
+/* =========================
+   FINAL SURPRISE
+========================= */
+
+function finalSurprise(){
+
+    confettiBlast();
+
+    flyingCats();
+
+    const alert=
+        document.getElementById("alert");
+
+    alert.classList.add("active");
+
+    document.querySelector(".alert-box h2")
+        .innerText="🎂 HAPPY BIRTHDAY SWADHIN 🎂";
+
+    document.querySelector(".alert-box p")
+        .innerHTML=
+        "The cats have officially declared today<br><strong>SWADHIN DAY.</strong> 🐱🎉";
+
+    document.querySelector(".alert-box button")
+        .innerText="🐈 LONG LIVE THE BIRTHDAY CAT";
+
+}
+
+    
+/* =========================
+   SCROLL ANIMATION
+========================= */
+
+const memes=
+    document.querySelectorAll(".meme");
+
+const observer=
+    new IntersectionObserver(
+        entries=>{
+
+            entries.forEach(entry=>{
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+        {
+            threshold:.15
+        }
+    );
+
+memes.forEach(meme=>{
+    observer.observe(meme);
+});
+
+
+/* =========================
+   RANDOM POPUPS
+========================= */
+
+setTimeout(showPopup,5000);
+
+setInterval(()=>{
+
+    if(Math.random()>.45){
+        showPopup();
+    }
+
+},14000);
+
+</script>
+
+</body>
+</html>
+```
